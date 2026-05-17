@@ -1,0 +1,368 @@
+# ╔══════════════════════════════════════════════════════════════╗
+# ║   OFFICE SUPPLY REQUEST SYSTEM — MANUAL WINFORMS DESIGN GUIDE ║
+# ║   For students who want to recreate the UI by hand in VS       ║
+# ╚══════════════════════════════════════════════════════════════╝
+
+This guide tells you exactly what control to drag from the Toolbox,
+what to name it (Name property), and what property values to set.
+
+=================================================================
+ GLOBAL SETTINGS (apply to ALL forms)
+=================================================================
+  Font: Segoe UI, 9pt
+  BackColor: Color.FromArgb(240, 244, 248)   [#F0F4F8, light blue-gray]
+  FormBorderStyle: FixedSingle
+  MaximizeBox: False
+  StartPosition: CenterScreen
+
+=================================================================
+ FORM 1 — LoginForm.cs  (Size: 480 × 580)
+=================================================================
+
+┌─ HEADER PANEL ──────────────────────────────────────────────┐
+│ Toolbox: Panel                                               │
+│ Name: pnlHeader                                              │
+│ Dock: Top   Height: 140   BackColor: #1E5AA8 (R30 G90 B168) │
+│                                                              │
+│  ┌ PictureBox ──────────────────────────────────────────┐   │
+│  │ Name: picLogo    Size: 56×56    Location: 28, 42     │   │
+│  │ BackColor: White   SizeMode: Zoom                    │   │
+│  │ (optional: assign your own logo image at runtime)    │   │
+│  └──────────────────────────────────────────────────────┘   │
+│                                                              │
+│  Label — Name: lblTitle                                      │
+│    Text: "Office Supply Request System"                      │
+│    Font: Segoe UI 14pt Bold   ForeColor: White               │
+│    Location: 96, 44   AutoSize: True                         │
+│                                                              │
+│  Label — Name: lblSubtitle                                   │
+│    Text: "Manage and track office supply requests"           │
+│    Font: Segoe UI 9pt   ForeColor: #B4D2FF                   │
+│    Location: 97, 74   AutoSize: True                         │
+└─────────────────────────────────────────────────────────────┘
+
+┌─ CARD PANEL ────────────────────────────────────────────────┐
+│ Toolbox: Panel                                               │
+│ Name: pnlCard                                                │
+│ Size: 380×340   Location: 50, 168   BackColor: White         │
+│                                                              │
+│  Label — Name: lblLoginHeader                                │
+│    Text: "Sign In to Your Account"                           │
+│    Font: Segoe UI 12pt Bold   ForeColor: #1E5AA8             │
+│    Location: 30, 28   AutoSize: True                         │
+│                                                              │
+│  Label — Name: lblUsername                                   │
+│    Text: "Username"                                          │
+│    Font: Segoe UI 9pt Bold   ForeColor: #3C3C3C              │
+│    Location: 30, 80   AutoSize: True                         │
+│                                                              │
+│  TextBox — Name: txtUsername                                 │
+│    Size: 320×32   Location: 30, 100                          │
+│    Font: Segoe UI 10pt   BorderStyle: FixedSingle            │
+│                                                              │
+│  Label — Name: lblPassword                                   │
+│    Text: "Password"                                          │
+│    Font: Segoe UI 9pt Bold   ForeColor: #3C3C3C              │
+│    Location: 30, 150   AutoSize: True                        │
+│                                                              │
+│  TextBox — Name: txtPassword                                 │
+│    Size: 320×32   Location: 30, 170                          │
+│    Font: Segoe UI 10pt   BorderStyle: FixedSingle            │
+│    PasswordChar: ● (bullet character)                        │
+│                                                              │
+│  Button — Name: btnLogin                                     │
+│    Text: "LOG IN"                                            │
+│    Size: 320×44   Location: 30, 224                          │
+│    Font: Segoe UI 10pt Bold   ForeColor: White               │
+│    BackColor: #1E5AA8   FlatStyle: Flat                      │
+│    FlatAppearance.BorderSize: 0   Cursor: Hand               │
+│    >> Double-click to create btnLogin_Click event            │
+│                                                              │
+│  Label — Name: lblDefaultCreds                               │
+│    Text: "Default — Admin: admin/admin123 | User: user1/user123"│
+│    Font: Segoe UI 7.5pt   ForeColor: Gray                    │
+│    Size: 320×36   Location: 30, 280   TextAlign: MiddleCenter│
+└─────────────────────────────────────────────────────────────┘
+
+EVENT WIRING (LoginForm.cs):
+  btnLogin.Click       → btnLogin_Click
+  txtPassword.KeyDown  → txtPassword_KeyDown   (Enter triggers login)
+  txtUsername.KeyDown  → txtUsername_KeyDown   (Enter moves to password)
+
+
+=================================================================
+ FORM 2 — UserModule.cs  (Size: 860 × 640)
+=================================================================
+
+┌─ TOP PANEL (same pattern as Login) ─────────────────────────┐
+│ Name: pnlTop   Dock: Top   Height: 60   BackColor: #1E5AA8  │
+│                                                              │
+│  Label: lblTitle — "Office Supply Request System"            │
+│    Font: 13pt Bold   ForeColor: White   Location: 16,18      │
+│                                                              │
+│  Label: lblWelcome — "Welcome, [username]!"                  │
+│    Font: 9pt   ForeColor: #B4D2FF   Location: 370,22         │
+│    (set Text in code: lblWelcome.Text = $"Welcome, {username}!")│
+│                                                              │
+│  Button: btnLogout — "Logout"                                │
+│    Size: 80×30   Location: 748,15                            │
+│    BackColor: #BE3232   ForeColor: White   FlatStyle: Flat   │
+│    >> Double-click → btnLogout_Click                         │
+└─────────────────────────────────────────────────────────────┘
+
+┌─ GROUPBOX: Item Information ────────────────────────────────┐
+│ Toolbox: GroupBox                                            │
+│ Name: grpItemInfo   Text: "Item Information"                 │
+│ Size: 540×190   Location: 16, 76   BackColor: White          │
+│ Font: Segoe UI 9pt Bold                                      │
+│                                                              │
+│  INSIDE grpItemInfo:                                         │
+│                                                              │
+│  Label: lblItemName — "Item Name:"                           │
+│    Font: 9pt   AutoSize: True   Location: 12, 28             │
+│                                                              │
+│  TextBox: txtItemName                                        │
+│    Size: 280×26   Location: 100, 25                          │
+│    Font: Segoe UI 9.5pt   BorderStyle: FixedSingle           │
+│                                                              │
+│  Label: lblQuantity — "Quantity:"                            │
+│    Font: 9pt   AutoSize: True   Location: 12, 68             │
+│                                                              │
+│  NumericUpDown: nudQuantity                                  │
+│    Toolbox: NumericUpDown                                    │
+│    Size: 100×26   Location: 100, 65                          │
+│    Minimum: 1   Maximum: 9999   Value: 1                     │
+│    Font: Segoe UI 9.5pt                                      │
+│                                                              │
+│  Label: lblDescription — "Description:"                      │
+│    Font: 9pt   AutoSize: True   Location: 12, 108            │
+│                                                              │
+│  RichTextBox: rtbDescription                                 │
+│    Toolbox: RichTextBox                                      │
+│    Size: 500×68   Location: 12, 128                          │
+│    Font: Segoe UI 9.5pt   BorderStyle: FixedSingle           │
+│    ScrollBars: Vertical                                      │
+└─────────────────────────────────────────────────────────────┘
+
+┌─ BUTTONS PANEL (right of GroupBox) ─────────────────────────┐
+│ Toolbox: Panel                                               │
+│ Name: pnlButtons   Size: 260×190   Location: 572, 76         │
+│ BackColor: Transparent                                       │
+│                                                              │
+│ All buttons: Size 240×38, FlatStyle: Flat, BorderSize: 0     │
+│              Font: 9pt Bold, ForeColor: White, Cursor: Hand  │
+│                                                              │
+│  Button: btnAdd                                              │
+│    Text: "Add Item"   Location: 10, 0                        │
+│    BackColor: #1E8C50  (dark green)                          │
+│    >> Double-click → btnAdd_Click                            │
+│                                                              │
+│  Button: btnUpdate                                           │
+│    Text: "Update Item"   Location: 10, 40                    │
+│    BackColor: #1E5AA8  (blue)                                │
+│    >> Double-click → btnUpdate_Click                         │
+│                                                              │
+│  Button: btnDelete                                           │
+│    Text: "Delete Item"   Location: 10, 80                    │
+│    BackColor: #BE3232  (red)                                  │
+│    >> Double-click → btnDelete_Click                         │
+│                                                              │
+│  Button: btnClear                                            │
+│    Text: "Clear Fields"   Location: 10, 120                  │
+│    BackColor: #64646E  (gray)                                │
+│    >> Double-click → btnClear_Click                          │
+│                                                              │
+│  Button: btnSubmitRequest                                    │
+│    Text: "Submit Request"   Location: 10, 160                │
+│    BackColor: #A06414  (amber/orange-brown)                  │
+│    >> Double-click → btnSubmitRequest_Click                  │
+└─────────────────────────────────────────────────────────────┘
+
+┌─ GROUPBOX: My Items (DataGridView) ─────────────────────────┐
+│ Toolbox: GroupBox                                            │
+│ Name: grpItems   Text: "My Items"                            │
+│ Size: 820×330   Location: 16, 278   BackColor: White         │
+│ Font: Segoe UI 9pt Bold                                      │
+│                                                              │
+│  DataGridView: dgvItems                                      │
+│    Toolbox: DataGridView                                     │
+│    Size: 800×300   Location: 8, 20                           │
+│    AllowUserToAddRows: False                                  │
+│    AllowUserToDeleteRows: False                               │
+│    ReadOnly: True                                            │
+│    SelectionMode: FullRowSelect                              │
+│    MultiSelect: False                                        │
+│    AutoSizeColumnsMode: Fill                                 │
+│    RowHeadersVisible: False                                  │
+│    BackgroundColor: White   BorderStyle: None                │
+│    Font: Segoe UI 9pt                                        │
+│                                                              │
+│    ColumnHeadersDefaultCellStyle:                            │
+│      BackColor: #1E5AA8 (blue)   ForeColor: White            │
+│      Font: Segoe UI 9pt Bold                                 │
+│    EnableHeadersVisualStyles: False                          │
+│    ColumnHeadersHeight: 36   RowTemplate.Height: 30          │
+│    AlternatingRowsDefaultCellStyle.BackColor: #F0F4F8        │
+│    >> Double-click → dgvItems_CellClick event                │
+└─────────────────────────────────────────────────────────────┘
+
+EVENT WIRING (UserModule.cs):
+  btnAdd.Click           → btnAdd_Click
+  btnUpdate.Click        → btnUpdate_Click
+  btnDelete.Click        → btnDelete_Click
+  btnClear.Click         → btnClear_Click
+  btnSubmitRequest.Click → btnSubmitRequest_Click
+  btnLogout.Click        → btnLogout_Click
+  dgvItems.CellClick     → dgvItems_CellClick
+
+
+=================================================================
+ FORM 3 — AdminModule.cs  (Size: 900 × 620)
+=================================================================
+
+┌─ TOP PANEL ─────────────────────────────────────────────────┐
+│ Name: pnlTop   Dock: Top   Height: 60   BackColor: #1E5AA8  │
+│ Same structure as UserModule's top panel                     │
+│  lblTitle, lblWelcome (Name: lblWelcome), btnLogout          │
+│  btnLogout Location: 794, 15                                 │
+└─────────────────────────────────────────────────────────────┘
+
+┌─ LEGEND PANEL ──────────────────────────────────────────────┐
+│ Toolbox: Panel                                               │
+│ Name: pnlLegend   Size: 860×38   Location: 16, 68           │
+│ BackColor: White                                             │
+│                                                              │
+│  Label: lblLegend — "Status Legend:"                         │
+│    Font: 9pt Bold   ForeColor: #3C3C3C   Location: 12,11    │
+│                                                              │
+│  Label: lblPending — "  Pending  "                           │
+│    Font: 9pt Bold   ForeColor: #785A00   BackColor: #FFFACD  │
+│    BorderStyle: FixedSingle   Location: 110, 10              │
+│                                                              │
+│  Label: lblApproved — "  Approved  "                         │
+│    Font: 9pt Bold   ForeColor: #006428   BackColor: #C8F0D2  │
+│    BorderStyle: FixedSingle   Location: 200, 10              │
+│                                                              │
+│  Label: lblRejected — "  Rejected  "                         │
+│    Font: 9pt Bold   ForeColor: #8C0000   BackColor: #FFD2D2  │
+│    BorderStyle: FixedSingle   Location: 306, 10              │
+└─────────────────────────────────────────────────────────────┘
+
+┌─ GROUPBOX: All Supply Requests ─────────────────────────────┐
+│ Toolbox: GroupBox                                            │
+│ Name: grpRequests   Text: "All Supply Requests"              │
+│ Size: 860×420   Location: 16, 114   BackColor: White         │
+│ Font: Segoe UI 9pt Bold                                      │
+│                                                              │
+│  DataGridView: dgvRequests                                   │
+│    Size: 840×390   Location: 8, 22                           │
+│    Same styling as dgvItems above (same colors, same options) │
+│    ColumnHeadersHeight: 38   RowTemplate.Height: 32          │
+│    Font: Segoe UI 9.5pt                                      │
+│    >> CellClick event → dgvRequests_CellClick                │
+└─────────────────────────────────────────────────────────────┘
+
+┌─ SELECTION INFO LABEL ──────────────────────────────────────┐
+│ Label: lblSelected                                           │
+│   Text: "No request selected."                               │
+│   Font: Segoe UI 8.5pt Italic   ForeColor: #505050          │
+│   Size: 600×22   Location: 16, 540   AutoSize: False         │
+└─────────────────────────────────────────────────────────────┘
+
+┌─ ACTION BUTTONS PANEL ──────────────────────────────────────┐
+│ Toolbox: Panel                                               │
+│ Name: pnlActions   Size: 250×42   Location: 622, 534         │
+│ BackColor: Transparent                                       │
+│                                                              │
+│  Button: btnApprove                                          │
+│    Text: "Approve"   Size: 100×34   Location: 0, 4           │
+│    BackColor: #1E8C50  ForeColor: White                      │
+│    FlatStyle: Flat   FlatAppearance.BorderSize: 0            │
+│    >> Double-click → btnApprove_Click                        │
+│                                                              │
+│  Button: btnReject                                           │
+│    Text: "Reject"   Size: 100×34   Location: 106, 4          │
+│    BackColor: #BE3232  ForeColor: White                      │
+│    FlatStyle: Flat   FlatAppearance.BorderSize: 0            │
+│    >> Double-click → btnReject_Click                         │
+│                                                              │
+│  Button: btnRefresh                                          │
+│    Text: "↺"   Size: 38×34   Location: 212, 4               │
+│    BackColor: #64646E  ForeColor: White                      │
+│    FlatStyle: Flat   FlatAppearance.BorderSize: 0            │
+│    >> Double-click → btnRefresh_Click                        │
+└─────────────────────────────────────────────────────────────┘
+
+EVENT WIRING (AdminModule.cs):
+  btnApprove.Click      → btnApprove_Click
+  btnReject.Click       → btnReject_Click
+  btnRefresh.Click      → btnRefresh_Click
+  btnLogout.Click       → btnLogout_Click
+  dgvRequests.CellClick → dgvRequests_CellClick
+
+
+=================================================================
+ QUICK REFERENCE — TOOLBOX ITEMS USED
+=================================================================
+
+  Control Name       Toolbox Category       Purpose
+  ───────────────────────────────────────────────────────────
+  Panel              Containers             Header/button areas
+  GroupBox           Containers             Field grouping
+  Label              Common Controls        All text labels
+  TextBox            Common Controls        Username, Item Name
+  RichTextBox        Common Controls        Description (multiline)
+  NumericUpDown      Common Controls        Quantity input
+  Button             Common Controls        All action buttons
+  PictureBox         Common Controls        Logo placeholder
+  DataGridView       Data                   Tables/record display
+
+=================================================================
+ COLOR PALETTE CHEAT SHEET
+=================================================================
+
+  Blue (primary)    #1E5AA8   R=30  G=90  B=168
+  Green (add/ok)    #1E8C50   R=30  G=140 B=80
+  Red (delete)      #BE3232   R=190 G=50  B=50
+  Amber (submit)    #A06414   R=160 G=100 B=20
+  Gray (clear)      #64646E   R=100 G=100 B=110
+  Light bg          #F0F4F8   R=240 G=244 B=248
+  Pending row       #FFFACD / #785A00
+  Approved row      #C8F0D2 / #006428
+  Rejected row      #FFD2D2 / #8C0000
+
+=================================================================
+ HOW TO CONNECT TO MYSQL (DatabaseHelper.cs)
+=================================================================
+
+  Open DatabaseHelper.cs and find line:
+    private static string connectionString =
+        "Server=localhost;Database=office_supply_db;Uid=root;Pwd=;";
+
+  Change:
+    Server   → your MySQL host (usually localhost)
+    Database → office_supply_db  (or your preferred name)
+    Uid      → your MySQL username  (usually root)
+    Pwd      → your MySQL password  (blank if no password set)
+
+=================================================================
+ NUGET PACKAGE REQUIRED
+=================================================================
+
+  Package: MySql.Data  version 8.0.33
+  Install via: Tools → NuGet Package Manager → Manage NuGet Packages
+  Search: MySql.Data → Install
+
+  OR using Package Manager Console:
+    Install-Package MySql.Data -Version 8.0.33
+
+=================================================================
+ DEFAULT LOGIN CREDENTIALS (auto-seeded on first run)
+=================================================================
+
+  Role    Username    Password
+  ──────────────────────────────
+  Admin   admin       admin123
+  User    user1       user123
+
+=================================================================

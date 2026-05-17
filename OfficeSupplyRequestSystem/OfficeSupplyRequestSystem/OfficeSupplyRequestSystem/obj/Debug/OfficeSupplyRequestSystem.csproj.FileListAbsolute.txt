@@ -1,0 +1,4 @@
+C:\Users\dana\OneDrive\Documents\2ND YEAR COLLEGE\IPT\osms\OfficeSupplyRequestSystem\OfficeSupplyRequestSystem\OfficeSupplyRequestSystem\obj\Debug\OfficeSupplyRequestSystem.csproj.AssemblyReference.cache
+C:\Users\dana\OneDrive\Documents\2ND YEAR COLLEGE\IPT\osms\OfficeSupplyRequestSystem\OfficeSupplyRequestSystem\OfficeSupplyRequestSystem\obj\Debug\OfficeSupplyRequestSystem.LoginForm.resources
+C:\Users\dana\OneDrive\Documents\2ND YEAR COLLEGE\IPT\osms\OfficeSupplyRequestSystem\OfficeSupplyRequestSystem\OfficeSupplyRequestSystem\obj\Debug\OfficeSupplyRequestSystem.csproj.GenerateResource.cache
+C:\Users\dana\OneDrive\Documents\2ND YEAR COLLEGE\IPT\osms\OfficeSupplyRequestSystem\OfficeSupplyRequestSystem\OfficeSupplyRequestSystem\obj\Debug\OfficeSupplyRequestSystem.csproj.CoreCompileInputs.cache
